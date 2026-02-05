@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Switch-case Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    label, button { display:block; margin: .5rem 0; }
+    input { padding: .25rem; width: 10rem; }
+  </style>
+</head>
+<body>
+  <h1>Switch-case Calculator</h1>
+  <form id="calc">
+    <label>
+      First number:
+      <input id="a" type="number" step="any" required>
+    </label>
+    <label>
+      Operator (+, -, *, /, %, ^):
+      <input id="op" type="text" maxlength="2" required>
+    </label>
+    <label>
+      Second number:
+      <input id="b" type="number" step="any" required>
+    </label>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    document.getElementById('calc').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const op = document.getElementById('op').value.trim();
+
+      let resultText;
+      switch (op) {
+        case '+':
+          resultText = a + b;
+          break;
+        case '-':
+          resultText = a - b;
+          break;
+        case '*':
+          resultText = a * b;
+          break;
+        case '/':
+          if (b === 0) { resultText = 'Error: Division by zero'; break; }
+          resultText = a / b;
+          break;
+        case '%':
+          if (b === 0) { resultText = 'Error: Modulo by zero'; break; }
+          resultText = a % b;
+          break;
+        case '^':
+          resultText = Math.pow(a, b);
+          break;
+        default:
+          resultText = 'Unknown operator. Use + - * / % ^';
+      }
+
+      document.getElementById('result').textContent = 'Result: ' + resultText;
+    });
+  </script>
+</body>
+</html>
